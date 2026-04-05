@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f7;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 420px;
+            margin: 30px auto;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 6px;
+            width: 90%;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background: #007BFF;
+            color: white;
+        }
+
+        #output {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Employee System</h2>
+
+    <input type="text" id="name" placeholder="Employee Name">
+    <input type="text" id="id" placeholder="Employee ID">
+    <input type="number" id="salary" placeholder="Salary">
+    <input type="text" id="dept" placeholder="Department">
+
+    <button onclick="addEmployee()">Add Employee</button>
+
+    <hr>
+
+    <button onclick="showAll()">Display All</button>
+    <button onclick="filterSalary()">Salary > 50000</button>
+    <button onclick="totalSalary()">Total Salary</button>
+    <button onclick="avgSalary()">Average Salary</button>
+    <button onclick="countDept()">Count by Dept</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+let employees = [];
+
+// Add Employee with validation
+function addEmployee() {
+    let name = document.getElementById("name").value.trim();
+    let id = document.getElementById("id").value.trim();
+    let salary = Number(document.getElementById("salary").value);
+    let dept = document.getElementById("dept").value.trim();
+
+    if (!name || !id || !dept || salary <= 0) {
+        alert("Please fill all fields correctly!");
+        return;
+    }
+
+    employees.push({ name, id, salary, dept });
+
+    alert("Employee Added!");
+
+    // Clear inputs
+    document.getElementById("name").value = "";
+    document.getElementById("id").value = "";
+    document.getElementById("salary").value = "";
+    document.getElementById("dept").value = "";
+}
+
+// Display in table
+function showAll() {
+    if (employees.length === 0) {
+        document.getElementById("output").innerHTML = "No Data Found";
+        return;
+    }
+
+    let table = `<table>
+        <tr>
+            <th>Name</th>
+            <th>ID</th>
+            <th>Salary</th>
+            <th>Dept</th>
+        </tr>`;
+
+    for (let e of employees) {
+        table += `<tr>
+            <td>${e.name}</td>
+            <td>${e.id}</td>
+            <td>₹${e.salary}</td>
+            <td>${e.dept}</td>
+        </tr>`;
+    }
+
+    table += "</table>";
+    document.getElementById("output").innerHTML = table;
+}
+
+// Filter
+function filterSalary() {
+    let filtered = employees.filter(e => e.salary > 50000);
+
+    if (filtered.length === 0) {
+        document.getElementById("output").innerHTML = "No employees found";
+        return;
+    }
+
+    let out = filtered.map(e => 
+        `Name: ${e.name} | Salary: ₹${e.salary}`
+    ).join("<br>");
+
+    document.getElementById("output").innerHTML = out;
+}
+
+// Total Salary
+function totalSalary() {
+    let total = employees.reduce((sum, e) => sum + e.salary, 0);
+    document.getElementById("output").innerHTML = "Total Salary: ₹" + total;
+}
+
+// Average Salary
+function avgSalary() {
+    if (employees.length === 0) {
+        document.getElementById("output").innerHTML = "No Data";
+        return;
+    }
+
+    let total = employees.reduce((sum, e) => sum + e.salary, 0);
+    let avg = total / employees.length;
+
+    document.getElementById("output").innerHTML = 
+        "Average Salary: ₹" + avg.toFixed(2);
+}
+
+// Count Department
+function countDept() {
+    let deptName = prompt("Enter Department name:");
+    if (!deptName) return;
+
+    let count = employees.filter(e => 
+        e.dept.toLowerCase() === deptName.toLowerCase()
+    ).length;
+
+    document.getElementById("output").innerHTML = 
+        `Employees in ${deptName}: ${count}`;
+}
+</script>
+
+</body>
+</html>

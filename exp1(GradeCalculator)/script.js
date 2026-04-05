@@ -1,4 +1,3 @@
-
 function calculateResult() {
 
     let n = document.getElementById("subjects").value;
@@ -11,25 +10,32 @@ function calculateResult() {
 
     let average = total / n;
     let grade;
+    let status;
 
     if (average >= 90) {
         grade = "A+";
+        status = "Pass";
     } 
     else if (average >= 75) {
         grade = "A";
+        status = "Pass";
     } 
     else if (average >= 60) {
         grade = "B";
+        status = "Pass";
     } 
     else if (average >= 50) {
         grade = "C";
+        status = "Pass";
     } 
     else {
         grade = "Fail";
+        status = "Fail";
     }
 
     document.getElementById("result").innerHTML =
         "Total Marks: " + total + "<br>" +
-        "Average Marks: " + average + "<br>" +
-        "Grade: " + grade;
+        "Average Marks: " + average.toFixed(2) + "<br>" +
+        "Grade: " + grade + "<br>" +
+        "Result: " + status;
 }
